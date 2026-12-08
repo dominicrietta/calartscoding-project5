@@ -31,7 +31,7 @@ html {
 body {
   font-family: var(--sans);
   color: var(--text);
-  background-color: var(--bg);
+  background: url("../images/people-pattern.svg") center 16px / 1080px 18px repeat-x var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -104,7 +104,7 @@ summary:focus-visible {
 .intro {
   max-width: calc(900px + 2 * var(--gutter));
   margin: 0 auto;
-  padding: clamp(32px, 4vw, 56px) var(--gutter) 24px;
+  padding: clamp(72px, 7vw, 96px) var(--gutter) 24px;
   text-align: center;
 }
 
@@ -120,29 +120,6 @@ summary:focus-visible {
 .intro__subtitle {
   font-size: clamp(18px, 2vw, 22px);
   color: var(--muted);
-}
-
-.intro__people {
-  display: flex;
-  justify-content: center;
-  gap: 2px;
-  margin-top: 48px;
-}
-
-.intro__people svg {
-  width: clamp(14px, 2.4vw, 24px);
-  aspect-ratio: 1;
-  flex-shrink: 0;
-  fill: var(--accent);
-}
-
-.intro__people .is-empty {
-  fill: #d4d2cc;
-}
-
-@media (max-width: 640px) {
-  .intro__people svg:nth-child(n+16) { display: none; }
-  .intro__people svg { width: 18px; }
 }
 
 /* Story */

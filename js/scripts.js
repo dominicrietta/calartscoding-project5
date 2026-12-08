@@ -290,7 +290,7 @@ function createPerson(className) {
   const use = document.createElementNS(svgNS, "use");
   use.setAttribute("href", "#person");
   person.setAttribute("viewBox", "0 0 20 20");
-  if (className) person.setAttribute("class", className);
+  person.setAttribute("class", className);
   person.append(use);
   return person;
 }
@@ -301,15 +301,6 @@ function buildGrid(element) {
     person.style.setProperty("--i", i);
     return person;
   }));
-}
-
-function buildIntroPeople() {
-  const pattern = ["health", "life", "", "money", "social", "life", "", "health", "money", "", "social"];
-  const strip = $("intro-people");
-  for (let i = 0; i < 31; i++) {
-    const category = pattern[i % pattern.length];
-    strip.append(createPerson(category || "is-empty"));
-  }
 }
 
 function fillGrid(element, className, count) {
@@ -483,6 +474,5 @@ moreButton.addEventListener("click", () => {
 });
 
 buildGrid(grid);
-buildIntroPeople();
 selectRandomProbability();
 createSourceList();
