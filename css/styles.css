@@ -10,7 +10,6 @@
   --serif: "Source Serif 4", Georgia, serif;
   --sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
 
-  --space-section: clamp(96px, 12vw, 168px);
   --numbers: "Arvo", Rockwell, Georgia, serif;
 }
 
@@ -114,7 +113,7 @@ summary:focus-visible {
   letter-spacing: -0.015em;
   margin-bottom: 24px;
   font-weight: 325;
-  color: #334a67;
+  color: #2f4a72;
 }
 
 .intro__subtitle {
@@ -126,7 +125,7 @@ summary:focus-visible {
 
 .story {
   --content-width: 1120px;
-  padding: clamp(56px, 7vw, 96px) var(--gutter) var(--space-section);
+  padding: clamp(56px, 7vw, 96px) var(--gutter) 0;
 }
 
 .event {
@@ -368,9 +367,9 @@ summary:focus-visible {
 
 .stage {
   display: grid;
-  grid-template-columns: 1fr minmax(0, var(--content-width)) 1fr;
+  grid-template-columns: auto minmax(0, var(--content-width)) auto;
+  justify-content: space-evenly;
   gap: clamp(24px, 3vw, 48px);
-  padding: 0 clamp(0px, (100vw - 1200px) / 4, 80px);
   align-items: start;
 }
 
@@ -387,13 +386,13 @@ summary:focus-visible {
 }
 
 .stage__label {
-  font-size: clamp(19px, 1.6vw, 24px);
+  font-size: clamp(16px, 2vw - 6px, 24px);
   font-weight: 500;
   white-space: nowrap;
 }
 
 .stage__arrow {
-  font-size: clamp(36px, 3vw, 48px);
+  font-size: clamp(28px, 5vw - 27px, 48px);
   line-height: 1;
   transition: transform 0.2s;
 }
@@ -413,14 +412,14 @@ summary:focus-visible {
 
 .topics {
   max-width: var(--content-width);
-  margin: clamp(64px, 6.5vw, 104px) auto 0;
+  margin: clamp(144px, 16vw, 232px) auto 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 10px 28px;
-  padding-top: 24px;
-  border-top: 2px solid var(--rule);
+  padding-bottom: 32px;
+  border-bottom: 2px solid var(--rule);
 }
 
 .topics__divider,
@@ -451,7 +450,7 @@ summary:focus-visible {
 .footer {
   max-width: calc(680px + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 72px var(--gutter) 120px;
+  padding: clamp(160px, 18vw, 260px) var(--gutter) 120px;
   font-size: 17px;
   line-height: 1.5;
   color: var(--muted);
@@ -460,7 +459,7 @@ summary:focus-visible {
 .footer__title {
   font-size: 26px;
   color: var(--text);
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .footer p {
@@ -497,6 +496,10 @@ summary:focus-visible {
   .event {
     grid-template-columns: 1fr;
     gap: 40px;
+    justify-self: center;
+    width: 100%;
+    max-width: 420px;
+    margin-top: 0;
   }
 
   .event__text  { display: contents; }
@@ -505,6 +508,10 @@ summary:focus-visible {
   .guess           { order: 4; }
   .answer          { order: 5; }
 
+  .stage__side { position: static; margin-top: 286px; }
+}
+
+@media (max-width: 760px) {
   .stage {
     grid-template-columns: 1fr 1fr;
     gap: 40px 20px;
@@ -513,15 +520,10 @@ summary:focus-visible {
   .event {
     grid-column: 1 / -1;
     grid-row: 2;
-    justify-self: center;
-    width: 100%;
-    max-width: 420px;
-    margin-top: 0;
   }
 
   .stage__side {
     grid-row: 1;
-    position: static;
     margin-top: 0;
     gap: 8px;
   }
