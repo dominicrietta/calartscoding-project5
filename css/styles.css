@@ -1,9 +1,9 @@
 :root {
-  --bg: #f3f2ee;
-  --rule: #d2cfc8;
+  --bg: #f1f2f4;
+  --rule: #cfd3d8;
   --text: #15181c;
   --muted: #565e68;
-  --dot-empty: #d5d3cd;
+  --dot-empty: #d3d6db;
 
   --gutter: clamp(20px, 5vw, 48px);
 
@@ -179,11 +179,11 @@ summary:focus-visible {
 }
 
 .dot.is-guess {
-  fill: #9b968e;
+  fill: #959aa1;
 }
 
 .dot.is-preview:not(.is-guess) {
-  fill: #bdb9b2;
+  fill: #b8bcc2;
 }
 
 .grid.is-revealed .dot.is-guess {
