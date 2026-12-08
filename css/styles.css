@@ -113,8 +113,8 @@ summary:focus-visible {
   line-height: 1;
   letter-spacing: -0.015em;
   margin-bottom: 24px;
-  color: var(--accent-color);
-  transition: color 0.5s;
+  font-weight: 300;
+  color: var(--text);
 }
 
 .intro__subtitle {
@@ -146,6 +146,7 @@ summary:focus-visible {
   font-size: clamp(28px, 3.2vw, 40px);
   line-height: 1.2;
   letter-spacing: -0.01em;
+  font-weight: 450;
   color: var(--accent-color);
   margin-bottom: 48px;
 }
