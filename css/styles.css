@@ -317,7 +317,7 @@ summary:focus-visible {
   font-size: clamp(64px, 8vw, 104px);
   line-height: 1;
   letter-spacing: -0.02em;
-  color: var(--accent-color);
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
