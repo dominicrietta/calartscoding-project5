@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Your Probability</title>
+
+  <link rel="icon" type="image/png" href="favicon/favicon-96x96.png?v=2" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg?v=2">
+  <link rel="shortcut icon" href="favicon/favicon.ico?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="favicon/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arvo&family=DM+Sans:opsz,wght@9..40,400..600&family=Bitter:wght@300..600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="person" viewBox="0 0 20 20">
+      <circle cx="10" cy="5.6" r="3.7" />
+      <path d="M3.2 19.2v-3.4c0-3.7 3-6.3 6.8-6.3s6.8 2.6 6.8 6.3v3.4z" />
+    </symbol>
+  </svg>
+
+  <header class="intro">
+
+    <h1 class="intro__title">Your Probability</h1>
+
+    <p class="intro__subtitle">
+      Understanding the likelihood of everyday life
+    </p>
+
+    <div id="intro-people" class="intro__people" aria-hidden="true"></div>
+
+  </header>
+
+  <main id="story" class="story">
+
+    <div class="stage">
+
+    <button id="less-button" class="stage__side stage__side--less" aria-label="Show a less likely event">
+      <span class="stage__label">Less likely</span>
+      <span class="stage__arrow" aria-hidden="true">←</span>
+    </button>
+
+    <article class="event" aria-labelledby="event-question">
+
+      <div class="event__figure">
+
+        <div
+          id="grid"
+          class="grid"
+          aria-hidden="true"
+        ></div>
+
+        <p id="grid-legend" class="grid__legend" hidden>
+          <span class="grid__legend-item">
+            <svg class="grid__key grid__key--actual" aria-hidden="true"><use href="#person" /></svg>
+            Answer <span id="legend-actual" class="grid__legend-number"></span>
+          </span>
+          <span class="grid__legend-item">
+            <svg class="grid__key grid__key--guess" aria-hidden="true"><use href="#person" /></svg>
+            Guess <span id="legend-guess" class="grid__legend-number"></span>
+          </span>
+        </p>
+
+      </div>
+
+      <div class="event__text">
+
+        <h2 id="event-question" class="event__question">
+          Loading…
+        </h2>
+
+        <div id="guess" class="guess">
+
+          <label for="guess-input" class="guess__label">
+            <output id="guess-output" for="guess-input" class="guess__output">—</output>
+          </label>
+
+          <input
+            id="guess-input"
+            class="guess__input"
+            aria-label="Your guess"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="0"
+          >
+
+          <div class="guess__actions">
+            <button id="reveal-button" class="button button--primary" disabled>
+              Make a guess
+            </button>
+          </div>
+
+        </div>
+
+        <div id="answer" class="answer" hidden aria-live="polite">
+
+          <p class="answer__number">
+            <span id="answer-count" class="answer__count"></span>
+            <span class="answer__of">out of 100</span>
+          </p>
+
+          <p id="answer-odds" class="answer__odds"></p>
+
+          <p class="answer__source">
+            <span id="fact-population"></span>
+            Source: <a id="fact-source" href="#" target="_blank" rel="noopener"></a>
+          </p>
+
+        </div>
+
+      </div>
+
+    </article>
+
+    <button id="more-button" class="stage__side stage__side--more" aria-label="Show a more likely event">
+      <span class="stage__label">More likely</span>
+      <span class="stage__arrow" aria-hidden="true">→</span>
+    </button>
+
+    </div>
+
+    <nav class="topics" aria-label="Browse by topic">
+      <button class="topic-button all active" value="All">All</button>
+      <button class="topic-button health" value="Health">Health</button>
+      <button class="topic-button life" value="Life">Life</button>
+      <button class="topic-button money" value="Money">Money</button>
+      <button class="topic-button social" value="Social">Social</button>
+      <span class="topics__divider" aria-hidden="true">·</span>
+      <button id="random-button" class="button button--quiet">Random</button>
+    </nav>
+
+  </main>
+
+  <footer class="footer">
+
+    <h2 class="footer__title">About the data</h2>
+
+    <p>
+      The probabilities on this site come from published statistics
+      and research, mainly US government agencies, national surveys
+      and peer-reviewed studies. Figures are rounded to whole people
+      and mostly describe the United States.
+    </p>
+
+    <details class="footer__sources">
+
+      <summary>Sources</summary>
+
+      <ul id="source-list" class="footer__list">
+      </ul>
+
+    </details>
+
+  </footer>
+
+  <script src="js/scripts.js"></script>
+
+</body>
+
+</html>
